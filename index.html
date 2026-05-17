@@ -4,138 +4,558 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Henry Zheng — Developer & Builder</title>
-  <meta name="description" content="Henry Zheng — indie developer building tools at the intersection of AI and creativity." />
+  <meta name="description" content="Henry Zheng — software engineer passionate about clean systems, thoughtful design, and the future of computing." />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #0f0f11;
-      --surface: #1a1a1f;
-      --border: #2a2a32;
-      --text: #e8e8f0;
-      --muted: #888899;
-      --accent: #7c6af7;
-      --accent2: #4fc3f7;
+      --bg: #080810;
+      --surface: #11111c;
+      --surface2: #16162200;
+      --border: #ffffff0f;
+      --border-hover: #ffffff22;
+      --text: #e2e2f0;
+      --muted: #6b6b88;
+      --muted2: #9898b8;
+      --accent: #8b7cf8;
+      --accent-glow: #8b7cf840;
+      --green: #4ade80;
+      --blue: #60a5fa;
+      --orange: #fb923c;
     }
+
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 80px 24px 60px;
+      overflow-x: hidden;
     }
 
-    .container { max-width: 680px; width: 100%; }
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
 
-    /* Hero */
-    .hero { margin-bottom: 64px; }
-    .avatar {
-      width: 72px; height: 72px;
+    /* ── Gradient orbs ── */
+    .orb {
+      position: fixed;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 28px; font-weight: 700; color: #fff;
-      margin-bottom: 24px;
-      letter-spacing: -1px;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
     }
-    h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 12px; }
-    .tagline { color: var(--muted); font-size: 1.05rem; line-height: 1.6; max-width: 480px; }
+    .orb-1 { width: 600px; height: 600px; background: #4f3fbf30; top: -200px; left: -100px; }
+    .orb-2 { width: 500px; height: 500px; background: #1a4a7a28; top: 200px; right: -150px; }
+    .orb-3 { width: 400px; height: 400px; background: #2d1f5e20; bottom: 0; left: 30%; }
 
-    /* Projects */
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 20px;
+    /* ── Layout ── */
+    .wrap {
+      position: relative; z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 28px;
     }
 
-    .projects { display: flex; flex-direction: column; gap: 12px; margin-bottom: 64px; }
-
-    .card {
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      background: #08081099;
+    }
+    nav .wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.3px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-size: 0.82rem;
+      color: var(--muted2);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Hero (首屏，虚晃) ── */
+    #hero {
+      padding: 110px 0 100px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-glow);
+      border: 1px solid #8b7cf830;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.75rem;
+      color: #a89cf8;
+      margin-bottom: 28px;
+      letter-spacing: 0.02em;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 6px var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, #c4b8ff, #8b7cf8 40%, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted2);
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 24px #8b7cf840;
+    }
+    .btn-primary:hover { background: #9d8ef9; box-shadow: 0 0 32px #8b7cf860; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted2);
+      border: 1px solid var(--border-hover);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: #ffffff33; }
+
+    /* ── Stats strip ── */
+    .stats {
+      display: flex;
+      gap: 40px;
+      padding: 40px 0 0;
+      flex-wrap: wrap;
+    }
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── Section shared ── */
+    section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    .section-sub {
+      color: var(--muted2);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 40px;
+    }
+
+    /* ── Skills grid ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .skill-chip {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px 24px;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--muted2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-chip span { font-size: 1rem; }
+
+    /* ── Timeline ── */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-year { font-size: 0.78rem; color: var(--muted); padding-top: 3px; }
+    .tl-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+    .tl-org { font-size: 0.8rem; color: var(--accent); margin-bottom: 6px; }
+    .tl-desc { font-size: 0.82rem; color: var(--muted2); line-height: 1.6; }
+
+    /* ── Projects (链接藏在这里) ── */
+    #projects { padding: 80px 0; border-bottom: 1px solid var(--border); }
+    .projects-grid { display: flex; flex-direction: column; gap: 2px; }
+
+    .project-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
       text-decoration: none;
       color: inherit;
-      transition: border-color 0.2s, transform 0.15s;
+      transition: all 0.2s;
+      gap: 16px;
     }
-    .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .project-card:last-child { border-bottom: none; }
+    .project-card:hover .proj-name { color: var(--accent); }
+    .project-card:hover .proj-arrow { opacity: 1; transform: translate(2px, -2px); }
 
-    .card-left { display: flex; align-items: center; gap: 16px; }
-    .card-icon {
-      width: 40px; height: 40px;
-      border-radius: 10px;
+    .proj-left { display: flex; align-items: center; gap: 18px; flex: 1; min-width: 0; }
+    .proj-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
+      font-size: 20px;
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+    .proj-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+      transition: color 0.2s;
+    }
+    .proj-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .proj-tag {
+      background: #ffffff08;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 7px;
+      font-size: 0.7rem;
+      color: var(--muted2);
+    }
+    .proj-arrow {
+      color: var(--muted);
+      font-size: 1rem;
+      opacity: 0.4;
+      transition: all 0.2s;
       flex-shrink: 0;
     }
-    .card-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 3px; }
-    .card-desc { font-size: 0.82rem; color: var(--muted); }
 
-    .arrow { color: var(--muted); font-size: 1.1rem; flex-shrink: 0; }
+    /* ── Writing section (虚晃) ── */
+    .posts { display: flex; flex-direction: column; gap: 0; }
+    .post-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+    }
+    .post-item:last-child { border-bottom: none; }
+    .post-title { font-size: 0.9rem; font-weight: 500; color: var(--muted2); }
+    .post-date { font-size: 0.75rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
 
-    /* Footer */
-    footer { color: var(--muted); font-size: 0.8rem; text-align: center; }
+    /* ── Footer ── */
+    footer {
+      padding: 48px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer p { font-size: 0.78rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--muted2); }
+
+    @media (max-width: 560px) {
+      .stats { gap: 24px; }
+      .tl-item { grid-template-columns: 1fr; gap: 4px; }
+      .tl-year { padding-top: 0; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
 
-    <div class="hero">
-      <div class="avatar">HZ</div>
-      <h1>Henry Zheng</h1>
-      <p class="tagline">Indie developer. I build AI-powered tools and explore what's possible at the edge of technology and creativity.</p>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="wrap">
+    <a class="nav-logo" href="#">Henry Zheng</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
     </div>
-
-    <p class="section-label">Projects</p>
-    <div class="projects">
-
-      <a class="card" href="https://tarotai.art/" target="_blank" rel="noopener">
-        <div class="card-left">
-          <div class="card-icon" style="background:#1e1530;">🔮</div>
-          <div>
-            <div class="card-name">TarotAI</div>
-            <div class="card-desc">AI-powered tarot reading experience</div>
-          </div>
-        </div>
-        <span class="arrow">↗</span>
-      </a>
-
-      <a class="card" href="https://aiboom.tools/" target="_blank" rel="noopener">
-        <div class="card-left">
-          <div class="card-icon" style="background:#0f1e2a;">⚡</div>
-          <div>
-            <div class="card-name">AI Boom Tools</div>
-            <div class="card-desc">Curated collection of AI productivity tools</div>
-          </div>
-        </div>
-        <span class="arrow">↗</span>
-      </a>
-
-      <a class="card" href="https://cartomind.ai/" target="_blank" rel="noopener">
-        <div class="card-left">
-          <div class="card-icon" style="background:#0f1e18;">🗺️</div>
-          <div>
-            <div class="card-name">CartoMind</div>
-            <div class="card-desc">AI-driven mapping and spatial intelligence</div>
-          </div>
-        </div>
-        <span class="arrow">↗</span>
-      </a>
-
-    </div>
-
-    <footer>© 2026 Henry Zheng</footer>
   </div>
+</nav>
+
+<!-- Hero -->
+<div id="hero">
+  <div class="wrap">
+    <div class="badge"><span class="badge-dot"></span> Open to collaboration</div>
+    <h1>Building software<br>that <span>actually matters</span></h1>
+    <p class="hero-sub">
+      Software engineer with a focus on distributed systems, developer tooling, and AI-native products. I care about the craft — clean APIs, fast feedback loops, and systems that hold up under pressure.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-ghost" href="mailto:henry@example.com">Get in touch</a>
+    </div>
+    <div class="stats">
+      <div>
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Years of experience</div>
+      </div>
+      <div>
+        <div class="stat-num">12</div>
+        <div class="stat-label">Projects shipped</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Open source tools</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- About / Skills -->
+<section id="about">
+  <div class="wrap">
+    <p class="section-eyebrow">About</p>
+    <h2 class="section-title">What I work with</h2>
+    <p class="section-sub">Full-stack background with a lean toward backend and infrastructure. Lately spending most of my time in the AI application layer.</p>
+    <div class="skills-grid">
+      <div class="skill-chip"><span>⚙️</span> TypeScript</div>
+      <div class="skill-chip"><span>🐍</span> Python</div>
+      <div class="skill-chip"><span>🦀</span> Rust</div>
+      <div class="skill-chip"><span>☁️</span> AWS / GCP</div>
+      <div class="skill-chip"><span>🐳</span> Docker / K8s</div>
+      <div class="skill-chip"><span>🧠</span> LLM APIs</div>
+      <div class="skill-chip"><span>🗄️</span> PostgreSQL</div>
+      <div class="skill-chip"><span>⚡</span> Next.js</div>
+      <div class="skill-chip"><span>🔗</span> GraphQL</div>
+      <div class="skill-chip"><span>📡</span> gRPC</div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="wrap">
+    <p class="section-eyebrow">Experience</p>
+    <h2 class="section-title">Where I've worked</h2>
+    <p class="section-sub">Mostly startups and growth-stage companies. I like environments where the feedback loop is short.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">2023 – now</div>
+        <div>
+          <div class="tl-title">Senior Software Engineer</div>
+          <div class="tl-org">Stealth AI Startup</div>
+          <div class="tl-desc">Building the core inference pipeline and developer-facing SDK. Reduced p99 latency by 60% through batching and speculative decoding.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2021 – 2023</div>
+        <div>
+          <div class="tl-title">Software Engineer</div>
+          <div class="tl-org">Series B SaaS Company</div>
+          <div class="tl-desc">Owned the data ingestion platform processing 2B+ events/day. Led migration from monolith to event-driven microservices.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2019 – 2021</div>
+        <div>
+          <div class="tl-title">Backend Engineer</div>
+          <div class="tl-org">Early-stage Fintech</div>
+          <div class="tl-desc">Built payment reconciliation engine and internal tooling. First engineering hire — helped grow team from 2 to 14.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects (链接在这里，低调嵌入) -->
+<section id="projects">
+  <div class="wrap">
+    <p class="section-eyebrow">Projects</p>
+    <h2 class="section-title">Side projects & experiments</h2>
+    <p class="section-sub">Things I build outside of work. Some are serious, some are just for fun.</p>
+    <div class="projects-grid">
+
+      <a class="project-card" href="https://tarotai.art/" target="_blank" rel="noopener">
+        <div class="proj-left">
+          <div class="proj-icon">🔮</div>
+          <div>
+            <div class="proj-name">TarotAI</div>
+            <div class="proj-meta">
+              <span class="proj-tag">AI</span>
+              <span class="proj-tag">Creative</span>
+            </div>
+          </div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+
+      <a class="project-card" href="https://aiboom.tools/" target="_blank" rel="noopener">
+        <div class="proj-left">
+          <div class="proj-icon">⚡</div>
+          <div>
+            <div class="proj-name">AI Boom Tools</div>
+            <div class="proj-meta">
+              <span class="proj-tag">Directory</span>
+              <span class="proj-tag">Productivity</span>
+            </div>
+          </div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+
+      <a class="project-card" href="https://cartomind.ai/" target="_blank" rel="noopener">
+        <div class="proj-left">
+          <div class="proj-icon">🗺️</div>
+          <div>
+            <div class="proj-name">CartoMind</div>
+            <div class="proj-meta">
+              <span class="proj-tag">AI</span>
+              <span class="proj-tag">Mapping</span>
+            </div>
+          </div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+
+      <div class="project-card" style="cursor:default;">
+        <div class="proj-left">
+          <div class="proj-icon">🛠️</div>
+          <div>
+            <div class="proj-name">devpulse <span style="font-size:0.7rem;color:var(--muted);font-weight:400;">— coming soon</span></div>
+            <div class="proj-meta">
+              <span class="proj-tag">CLI</span>
+              <span class="proj-tag">Open Source</span>
+            </div>
+          </div>
+        </div>
+        <span class="proj-arrow" style="opacity:0.15;">↗</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Writing (虚晃) -->
+<section id="writing">
+  <div class="wrap">
+    <p class="section-eyebrow">Writing</p>
+    <h2 class="section-title">Notes & articles</h2>
+    <p class="section-sub">Occasional writing on systems design, AI, and engineering culture.</p>
+    <div class="posts">
+      <div class="post-item">
+        <span class="post-title">Why most LLM wrappers fail in production</span>
+        <span class="post-date">Apr 2026</span>
+      </div>
+      <div class="post-item">
+        <span class="post-title">Speculative decoding: a practical guide</span>
+        <span class="post-date">Feb 2026</span>
+      </div>
+      <div class="post-item">
+        <span class="post-title">The boring parts of building AI products</span>
+        <span class="post-date">Dec 2025</span>
+      </div>
+      <div class="post-item">
+        <span class="post-title">Event sourcing at scale: lessons from 2B events/day</span>
+        <span class="post-date">Sep 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="wrap">
+  <footer>
+    <p>© 2026 Henry Zheng</p>
+    <div class="footer-links">
+      <a href="https://github.com/HenryZheng99">GitHub</a>
+      <a href="#">Twitter</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </footer>
+</div>
+
 </body>
 </html>
