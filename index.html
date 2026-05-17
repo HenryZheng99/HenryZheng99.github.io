@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Henry Zheng — Developer & Builder</title>
+  <meta name="description" content="Henry Zheng — indie developer building tools at the intersection of AI and creativity." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f11;
+      --surface: #1a1a1f;
+      --border: #2a2a32;
+      --text: #e8e8f0;
+      --muted: #888899;
+      --accent: #7c6af7;
+      --accent2: #4fc3f7;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 24px 60px;
+    }
+
+    .container { max-width: 680px; width: 100%; }
+
+    /* Hero */
+    .hero { margin-bottom: 64px; }
+    .avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 700; color: #fff;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+    h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .tagline { color: var(--muted); font-size: 1.05rem; line-height: 1.6; max-width: 480px; }
+
+    /* Projects */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .projects { display: flex; flex-direction: column; gap: 12px; margin-bottom: 64px; }
+
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .card-left { display: flex; align-items: center; gap: 16px; }
+    .card-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .card-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 3px; }
+    .card-desc { font-size: 0.82rem; color: var(--muted); }
+
+    .arrow { color: var(--muted); font-size: 1.1rem; flex-shrink: 0; }
+
+    /* Footer */
+    footer { color: var(--muted); font-size: 0.8rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="hero">
+      <div class="avatar">HZ</div>
+      <h1>Henry Zheng</h1>
+      <p class="tagline">Indie developer. I build AI-powered tools and explore what's possible at the edge of technology and creativity.</p>
+    </div>
+
+    <p class="section-label">Projects</p>
+    <div class="projects">
+
+      <a class="card" href="https://tarotai.art/" target="_blank" rel="noopener">
+        <div class="card-left">
+          <div class="card-icon" style="background:#1e1530;">🔮</div>
+          <div>
+            <div class="card-name">TarotAI</div>
+            <div class="card-desc">AI-powered tarot reading experience</div>
+          </div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+      <a class="card" href="https://aiboom.tools/" target="_blank" rel="noopener">
+        <div class="card-left">
+          <div class="card-icon" style="background:#0f1e2a;">⚡</div>
+          <div>
+            <div class="card-name">AI Boom Tools</div>
+            <div class="card-desc">Curated collection of AI productivity tools</div>
+          </div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+      <a class="card" href="https://cartomind.ai/" target="_blank" rel="noopener">
+        <div class="card-left">
+          <div class="card-icon" style="background:#0f1e18;">🗺️</div>
+          <div>
+            <div class="card-name">CartoMind</div>
+            <div class="card-desc">AI-driven mapping and spatial intelligence</div>
+          </div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+    </div>
+
+    <footer>© 2026 Henry Zheng</footer>
+  </div>
+</body>
+</html>
